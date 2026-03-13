@@ -1,0 +1,95 @@
+<div class="movimiento-stock-wrap">
+  <div class="hero-card">
+    <div class="hero-content">
+      <h1>Movimientos de Stock</h1>
+      <p>Registra entradas y salidas de inventario</p>
+    </div>
+  </div>
+
+  <div class="filtros-toolbar">
+    <div class="toolbar-search">
+      <lucide-icon [img]="Search" class="search-icon"></lucide-icon>
+      <input type="text" [(ngModel)]="busquedaModelo" placeholder="Buscar por modelo...">
+    </div>
+    <div class="toolbar-item">
+      <input type="date" [(ngModel)]="filtroFechaDesde">
+    </div>
+    <div class="toolbar-item">
+      <input type="date" [(ngModel)]="filtroFechaHasta">
+    </div>
+    <div class="toolbar-item">
+      <select [(ngModel)]="filtroTipo">
+        <option value="">Todos</option>
+        <option value="ENTRADA">Entrada</option>
+        <option value="SALIDA">Salida</option>
+      </select>
+    </div>
+    <div class="toolbar-item">
+      <select [(ngModel)]="filtroUsuario">
+        <option value="">Todos</option>
+        @for (usuario of usuariosUnicos; track usuario) {
+          <option [value]="usuario">{{ usuario }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="historial-card">
+    <div class="historial-header">
+      <h2>Historial de Movimientos</h2>
+      <div class="hero-mini-actions">
+        <button class="btn btn-minimal" type="button" (click)="openAddEntry()">
+          <lucide-icon [img]="Plus" class="btn-icon"></lucide-icon>
+          Registrar Entrada
+        </button>
+        <button class="btn btn-minimal" type="button" (click)="openAddOutput()">
+          <lucide-icon [img]="Minus" class="btn-icon"></lucide-icon>
+          Registrar Salida
+        </button>
+      </div>
+    </div>
+
+    <div class="table-shell">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Modelo</th>
+              <th>Talla</th>
+              <th>Cantidad</th>
+              <th>Usuario</th>
+              <th>Observaciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mov of movimientosFiltrados; track mov.id) {
+              <tr>
+                <td class="fecha">{{ mov.fecha }}</td>
+                <td>
+                  <span class="badge" [class.entrada]="mov.tipo === 'ENTRADA'" [class.salida]="mov.tipo === 'SALIDA'">
+                    {{ mov.tipo }}
+                  </span>
+                </td>
+                <td class="modelo">{{ mov.modelo }}</td>
+                <td>{{ mov.talla }}</td>
+                <td [class.cantidad-positiva]="mov.cantidad > 0" [class.cantidad-negativa]="mov.cantidad < 0">
+                  {{ mov.cantidad > 0 ? '+' : '' }}{{ mov.cantidad }}
+                </td>
+                <td>{{ mov.usuario }}</td>
+                <td class="observaciones">{{ mov.observaciones }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  @if (showAddEntry) {
+    <app-agregar-entrada (close)="closeAddEntry()"></app-agregar-entrada>
+  }
+
+  <app-agregar-salida *ngIf="showAddOutput" (close)="closeAddOutput()"></app-agregar-salida>
+</div>

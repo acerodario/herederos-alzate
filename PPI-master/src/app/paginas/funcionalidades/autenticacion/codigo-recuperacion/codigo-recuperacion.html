@@ -1,0 +1,43 @@
+<div class="recovery-page">
+	<div class="left-panel">
+		<div class="left-overlay"></div>
+
+		<div class="left-content">
+			<div class="logo-badge">
+				<img src="/img/IconoHerederosAlzateLargo.jpg" alt="Herederos Alzate" class="company-logo" />
+			</div>
+
+			<p class="company-text">
+				Herederos Alzate: tradición e innovación para un estilo único.
+			</p>
+		</div>
+	</div>
+
+	<div class="right-panel">
+		<div class="otp-card">
+			<h1>Revisa tu correo</h1>
+			<p class="subtitle">Ingresa el código de recuperación</p>
+			<p class="user" *ngIf="usuario">Usuario: <strong>{{ usuario }}</strong></p>
+
+			<form [formGroup]="otpForm" (ngSubmit)="verificarCodigo()">
+				<input
+					type="text"
+					formControlName="otp"
+					placeholder="Código de recuperación"
+					maxlength="8"
+				/>
+
+				<p class="error" *ngIf="otpForm.get('otp')?.invalid && otpForm.get('otp')?.touched">
+					Ingresa un código válido.
+				</p>
+
+				<div class="actions">
+					<button type="button" class="btn-back" (click)="volverLogin()">Volver</button>
+					<button type="submit" class="btn-verify">Verificar</button>
+				</div>
+			</form>
+
+			<p class="feedback" *ngIf="feedback">{{ feedback }}</p>
+		</div>
+	</div>
+</div>

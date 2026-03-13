@@ -1,0 +1,121 @@
+<main class="dashboard-wrap">
+  <section class="hero-card">
+    <div>
+      <h1>Control de Inventario</h1>
+      <p>Bienvenido a HEREDEROS ALZATE</p>
+    </div>
+    
+  </section>
+
+  <section class="top-overview">
+    <div class="stats-block">
+      <div class="stats-grid stats-grid-2">
+        <article class="stat-card" *ngFor="let stat of stats | slice:0:2">
+          <div class="stat-head">
+            <span class="stat-label">{{ stat.label }}</span>
+            <span class="stat-icon" [ngClass]="getStatToneClass(stat.tone)">
+              <lucide-icon [img]="stat.icon"></lucide-icon>
+            </span>
+          </div>
+          <p class="stat-value">{{ stat.value }}</p>
+        </article>
+      </div>
+
+      <div class="stats-grid stats-grid-2">
+        <article class="stat-card" *ngFor="let stat of stats | slice:2:4">
+          <div class="stat-head">
+            <span class="stat-label">{{ stat.label }}</span>
+            <span class="stat-icon" [ngClass]="getStatToneClass(stat.tone)">
+              <lucide-icon [img]="stat.icon"></lucide-icon>
+            </span>
+          </div>
+          <p class="stat-value">{{ stat.value }}</p>
+        </article>
+      </div>
+    </div>
+
+    <section class="panel-card movements-top">
+      <div class="panel-header panel-header-row">
+        <h2>
+          <lucide-icon [img]="Package"></lucide-icon>
+          Últimos Movimientos Registrados
+        </h2>
+        <button type="button" class="btn btn-amber" (click)="verHistorialCompleto()">Ver Historial Completo</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Tipo</th>
+              <th>Modelo</th>
+              <th>Talla</th>
+              <th>Cantidad</th>
+              <th>Usuario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let movement of recentMovements">
+              <td>{{ movement.fecha }}</td>
+              <td>
+                <span class="pill" [ngClass]="getMovementTypeClass(movement.tipo)">{{ movement.tipo }}</span>
+              </td>
+              <td>{{ movement.modelo }}</td>
+              <td>{{ movement.talla }}</td>
+              <td>
+                <span class="strong" [ngClass]="getQuantityClass(movement.cantidad)">{{ movement.cantidad }}</span>
+              </td>
+              <td>{{ movement.usuario }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+
+  <section class="panel-card">
+    <div class="panel-header">
+      <h2>
+        <lucide-icon [img]="AlertTriangle"></lucide-icon>
+        Calzado con Stock Bajo - Requiere Atención
+      </h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Modelo</th>
+            <th>Talla</th>
+            <th>Color</th>
+            <th>Stock</th>
+            <th>Mínimo</th>
+            <th>Proveedor</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of lowStockItems">
+            <td class="strong">{{ item.codigo }}</td>
+            <td>{{ item.modelo }}</td>
+            <td>{{ item.talla }}</td>
+            <td>{{ item.color }}</td>
+            <td class="stock-alert">{{ item.stock }}</td>
+            <td>{{ item.minimo }}</td>
+            <td>{{ item.proveedor }}</td>
+            <td>
+              <span class="pill" [ngClass]="getStockStatusClass(item.estado)">{{ item.estado }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel-footer">
+      <button type="button" class="btn btn-amber" (click)="goToInventory()">Ver Todo el Inventario</button>
+    </div>
+  </section>
+
+</main>
